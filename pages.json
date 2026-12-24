@@ -1,0 +1,484 @@
+{
+ "index": {
+  "title": "Wärmepumpe, Heizung, PV & Bad in Kempten",
+  "description": "Ihr Fachbetrieb in Kempten für Wärmepumpe, Heizung, Photovoltaik, Bad und Klima. Im ganzen Allgäu von Memmingen bis Füssen für Sie da.",
+  "banner": "",
+  "credit": ""
+ },
+ "ausbildung-als-anlagenmechaniker-shk-mwd": {
+  "title": "Ausbildung Anlagenmechaniker SHK (m/w/d)",
+  "description": "Ausbildung zum Anlagenmechaniker SHK (m/w/d) bei WLD GmbH in Kempten: Inhalte, Voraussetzungen und Bewerbung.",
+  "banner": "63850f33fea53100210679e5",
+  "credit": ""
+ },
+ "barrierefreiheitserklaerung": {
+  "title": "Barrierefreiheitserklärung",
+  "description": "Erklärung zur Barrierefreiheit der Website von WLD GmbH.",
+  "banner": "684954874b4af6001bc4e4e5",
+  "credit": ""
+ },
+ "datenschutz": {
+  "title": "Datenschutzerklärung",
+  "description": "Wie WLD GmbH in Kempten mit Ihren Daten umgeht. Diese Website setzt keine Cookies.",
+  "banner": "68089c0a5452ab001b233f52",
+  "credit": "© fotogestoeber – stock.adobe.com"
+ },
+ "impressum": {
+  "title": "Impressum",
+  "description": "Impressum der WLD GmbH, Im Oberwies 29, 87437 Kempten.",
+  "banner": "68089c0a5452ab001b233f50",
+  "credit": "© Goss Vitalij – stock.adobe.com"
+ },
+ "industriepartner/gessi": {
+  "title": "Gessi Armaturen",
+  "description": "Gessi: Designarmaturen aus Italien für Bad und Küche. Beratung und Einbau durch WLD GmbH in Kempten.",
+  "banner": "",
+  "credit": ""
+ },
+ "industriepartner/keuco": {
+  "title": "KEUCO Badeinrichtung",
+  "description": "KEUCO: Armaturen, Spiegelschränke und Accessoires fürs Bad. Beratung und Einbau durch WLD GmbH in Kempten.",
+  "banner": "",
+  "credit": ""
+ },
+ "karriere": {
+  "title": "Karriere im SHK-Handwerk in Kempten",
+  "description": "Ausbildung und Jobs bei WLD GmbH in Kempten: 38,5-Stunden-Woche, 30 Tage Urlaub und ein Team auf Augenhöhe.",
+  "banner": "65644f9faa71b8001a0a7405",
+  "credit": ""
+ },
+ "kontakt": {
+  "title": "Kontakt",
+  "description": "So erreichen Sie WLD GmbH in Kempten: Telefon 0831 2069 7860, E-Mail, Adresse und Öffnungszeiten. Oder schreiben Sie uns direkt.",
+  "banner": "63911018e0a67a001b5b6bd2",
+  "credit": "© Farknot Architect – stock.adobe.com"
+ },
+ "kundendienst-shk-mwd": {
+  "title": "Kundendienst SHK (m/w/d) in Kempten",
+  "description": "WLD GmbH in Kempten sucht Verstärkung im Kundendienst SHK (m/w/d). Aufgaben, Anforderungen und Kurzbewerbung.",
+  "banner": "62ff6094394e09001adbef16",
+  "credit": "",
+  "job": {
+   "datePosted": "2026-10-01",
+   "validThrough": "2026-12-31"
+  }
+ },
+ "leistungen": {
+  "title": "Leistungen: Heizung, Bad, PV & Haustechnik",
+  "description": "Alle Leistungen von WLD GmbH in Kempten: Wärmepumpe und Photovoltaik, Heizung, Bad, Haustechnik, Lüftung und Reparaturen.",
+  "banner": "6b06eb9f4a8c05abc0171acf",
+  "credit": ""
+ },
+ "leistungen/bad": {
+  "title": "Bad & Badsanierung in Kempten",
+  "description": "Badsanierung, barrierearmes Bad, neue Dusche oder Modernisierung: Entdecken Sie passende Lösungen für Ihr Badezimmer und Ihre Anforderungen.",
+  "banner": "6b1ff7f9c80791eb89b4e01c",
+  "credit": "© VIGOUR"
+ },
+ "leistungen/bad/badinspiration-und-musterbaeder": {
+  "title": "Badinspiration und Musterbäder",
+  "description": "Mit den Musterbädern von WLD GmbH können Sie sich ein Bild davon machen, wie Ihr neues Bad je nach Größe, Anspruch und Preis aussehen könnte.",
+  "banner": "66031d9987a9c0002157c084",
+  "credit": "© KALDEWEI"
+ },
+ "leistungen/bad/badmodernisierung": {
+  "title": "Badmodernisierung in Kempten",
+  "description": "Ob Sie Ihr Bad umfassend sanieren wollen oder ganz gezielt neue Akzente setzen möchten – WLD GmbH ist Ihr Ansprechpartner im Großen wie im Kleinen.",
+  "banner": "63246816004f18002196c43a",
+  "credit": "© KEUCO"
+ },
+ "leistungen/bad/barrierefreies-bad": {
+  "title": "Barrierefreies Bad in Kempten",
+  "description": "Ein barrierefreies Bad schafft mehr Bewegungsfreiheit und Komfort. Erfahren Sie, worauf es bei Planung und Umbau ankommt.",
+  "banner": "6603279c289ede0021331c59",
+  "credit": "© KALDEWEI"
+ },
+ "leistungen/bad/foerderung-bad": {
+  "title": "Förderung für die Badsanierung",
+  "description": "Förderung für die Badsanierung: KfW-Zuschuss, KfW-Kredit und Pflegekasse im Überblick, mit den wichtigsten Voraussetzungen.",
+  "banner": "67117412fb2ed6001b27268b",
+  "credit": "© TOTO"
+ },
+ "leistungen/erneuerbare-energien/heiz-pv": {
+  "title": "Wärmepumpe und Photovoltaik kombinieren",
+  "description": "Wie lässt sich möglichst viel eigener Strom aus regenerativen Quellen produzieren und nutzen? Ganz einfach: mit Energie aus der Luft oder der Erde und der Sonne.",
+  "banner": "663a5e29ce1daf001a8a4d8f",
+  "credit": ""
+ },
+ "leistungen/erneuerbare-energien/waermepumpe": {
+  "title": "Wärmepumpe in Kempten und im Allgäu",
+  "description": "Wärmepumpe für Neubau oder Bestand: WLD GmbH in Kempten berät, plant, installiert und wartet. Alle Systeme, Förderung und Antworten auf häufige Fragen.",
+  "banner": "6870eee932f049001b904c2f",
+  "credit": "© BRÖTJE"
+ },
+ "leistungen/gewerbekunden": {
+  "title": "Heizung & Sanitär für Gewerbekunden",
+  "description": "Regenerative Energien, Heizsysteme und Sanitäranlagen für Gewerbe und öffentliche Gebäude in und um Kempten.",
+  "banner": "",
+  "credit": ""
+ },
+ "leistungen/gewerbekunden/heizsysteme": {
+  "title": "Heizsysteme für Gewerbe und Hallen",
+  "description": "Heizen mit Deckenheizstrahlplatten ist die moderne Lösung der energieeffizienten Wärmebereitstellung in Lagerhallen, Großraumbüros und Produktionsstätten.",
+  "banner": "63d70b96f0dc0c001a9cc597",
+  "credit": "© Dani Kreienbühl – stock.adobe.com"
+ },
+ "leistungen/gewerbekunden/regenerative-energien": {
+  "title": "Regenerative Energien für Gewerbe",
+  "description": "Regenerative Energie für gewerbliche und öffentliche Gebäude: WLD GmbH in Kempten berät zu Technik und Wirtschaftlichkeit.",
+  "banner": "63d71a667e91d2001a7a171a",
+  "credit": ""
+ },
+ "leistungen/gewerbekunden/sanitaeranlagen": {
+  "title": "Gewerbliche Sanitäranlagen",
+  "description": "Sanitäranlagen für Gewerbe und öffentliche Gebäude: Planung, Installation und Wartung durch WLD GmbH in Kempten.",
+  "banner": "6389f2d7349b9e00215bb93e",
+  "credit": "© denboma – stock.adobe.com"
+ },
+ "leistungen/haustechnik": {
+  "title": "Haustechnik in Kempten",
+  "description": "Haustechnik für Neubau, Modernisierung und Sanierung. Entdecken Sie die Leistungen von WLD GmbH in Kempten.",
+  "banner": "6b21090ee98d29c0192b8853",
+  "credit": ""
+ },
+ "leistungen/haustechnik/gebaeudemanagement": {
+  "title": "Technisches Gebäudemanagement & Wartung",
+  "description": "Technisches Gebäudemanagement für Ihre Immobilie. Wir übernehmen die Wartung, Instandhaltung und Betreuung Ihrer Heizungs- und Sanitäranlagen.",
+  "banner": "636e4ca36766cc0022e95a76",
+  "credit": "© BRÖTJE"
+ },
+ "leistungen/haustechnik/photovoltaik": {
+  "title": "Photovoltaik & Stromspeicher in Kempten",
+  "description": "Photovoltaikanlagen, Balkonkraftwerke und Stromspeicher: Erfahren Sie, wie Sie Solarstrom für Ihr Zuhause, Ihre Wärmepumpe und Ihr Elektroauto nutzen.",
+  "banner": "628e275613123700123d3c57",
+  "credit": "© Oleksandr – stock.adobe.com"
+ },
+ "leistungen/haustechnik/service-haustechnik": {
+  "title": "Leckageortung & Service in Kempten",
+  "description": "Ein Wasserschaden, ein Leck in einer Leitung oder ein verstopfter Abfluss? Kein Problem, WLD GmbH ist für Sie da.",
+  "banner": "6368efb5a818640021e2e7b1",
+  "credit": "© Christian – stock.adobe.com"
+ },
+ "leistungen/haustechnik/wasser-trinkwasser": {
+  "title": "Trinkwasser & Wassertechnik",
+  "description": "Sie wollen sicher sein, dass Ihr Trinkwasser immer sauber ist oder möchten Ihren Wasserverbrauch optimieren? Dann sprechen Sie mit WLD GmbH.",
+  "banner": "655e3afbbe4a3a001a234ee2",
+  "credit": "© REHAU"
+ },
+ "leistungen/heizung": {
+  "title": "Heizung in Kempten",
+  "description": "Wärmepumpe, Gasheizung, Hybridlösung oder Heizungsmodernisierung: Entdecken Sie passende Heizlösungen für Ihr Zuhause und Ihren Bedarf.",
+  "banner": "6acdbc0931d7701d72218176",
+  "credit": "© Bosch"
+ },
+ "leistungen/heizung/foerderung-heizung": {
+  "title": "Heizungsförderung 2026/2027",
+  "description": "Heizungsförderung der KfW: 30 % Grundförderung plus Boni, Obergrenzen, Ablauf und Fristen ab Februar 2027. Beratung durch WLD GmbH in Kempten.",
+  "banner": "633359de25487b001a6249ca",
+  "credit": "© Kesinee – stock.adobe.com"
+ },
+ "leistungen/heizung/heizen-mit-gas": {
+  "title": "Heizen mit Gas",
+  "description": "Mit Gasheizungen so effizient und umweltschonend wie möglich heizen. Mittels modernen Brennwertkesseln bis hin zu Flüssiggaslösungen.",
+  "banner": "636e27467874250021bf715f",
+  "credit": ""
+ },
+ "leistungen/heizung/heizungsmodernisierung": {
+  "title": "Heizungsmodernisierung in Kempten",
+  "description": "Heizung modernisieren in Kempten: WLD GmbH berät Sie zur passenden Heiztechnik, Fördermöglichkeiten und fachgerechten Umsetzung.",
+  "banner": "6b197606f7110ef1b8a51886",
+  "credit": "© Tomasz Zajda – stock.adobe.com"
+ },
+ "leistungen/heizung/oel-und-gasheizung": {
+  "title": "Öl- und Gasheizung in Kempten",
+  "description": "Service für Öl- und Gasheizungen in Kempten: WLD GmbH berät Sie zu Reparatur, Modernisierung und den Möglichkeiten Ihrer Anlage.",
+  "banner": "654b434c7348f0001aeabd8f",
+  "credit": "© Viessmann"
+ },
+ "leistungen/heizung/regenerativ-heizen": {
+  "title": "Regenerativ heizen",
+  "description": "Verbinden Sie wohlige Wärme mit dem Schutz unseres Klimas. Durch Wärmepumpen, Solarthermie oder das Heizen mit dem nachwachsenden Rohstoff Holz.",
+  "banner": "63d7225dc617e9001a7eeabc",
+  "credit": "© tchara – stock.adobe.com"
+ },
+ "leistungen/heizung/waermeverteilung": {
+  "title": "Heizkörper und Fußbodenheizung",
+  "description": "Moderne effektive Plattenheizkörper oder eine Fußbodenheizung mit angenehmer Strahlungswärme? WLD GmbH findet für Sie die passende Lösung.",
+  "banner": "68e647f50d937f001b983169",
+  "credit": "© Dagmara_K – stock.adobe.com"
+ },
+ "leistungen/heizung/wartung-und-service": {
+  "title": "Heizungswartung in Kempten",
+  "description": "Mit dem bei Bedarf schnellen Service von WLD GmbH können Sie sich darauf verlassen, dass Ihre Heizung länger effizient und zuverlässig funktioniert.",
+  "banner": "6371647508194a00214b7973",
+  "credit": ""
+ },
+ "leistungen/lueftung": {
+  "title": "Lüftung & Klima in Kempten",
+  "description": "Für das perfekte Klima in Ihren Räumlichkeiten gibt es mehrere Lösungen. Wohnraumlüftungssysteme oder Raumklimatisierung. WLD GmbH berät Sie individuell.",
+  "banner": "63d72ef818b108001a248ce2",
+  "credit": "© starkovphoto – stock.adobe.com"
+ },
+ "leistungen/lueftung/dezentrale-wohnraumlueftung": {
+  "title": "Dezentrale Wohnraumlüftung",
+  "description": "Dezentrale Wohnraumlüftung in Kempten: WLD GmbH informiert über Funktion, Wärmerückgewinnung und Nachrüstung.",
+  "banner": "6af1a1e5ce3733969ac4f968",
+  "credit": ""
+ },
+ "leistungen/lueftung/raumklimatisierung": {
+  "title": "Klimaanlage für Wohnung und Büro",
+  "description": "Klimageräte für Büro, Laden und Zuhause: WLD GmbH in Kempten berät zu Raumklimatisierung und passenden Geräten.",
+  "banner": "668797a40dce0e001bb9b70a",
+  "credit": "© aijiro – stock.adobe.com"
+ },
+ "leistungen/lueftung/zentrale-wohnraumlueftung": {
+  "title": "Zentrale Wohnraumlüftung",
+  "description": "Zentrale Wohnraumlüftung in Kempten: WLD GmbH berät Sie zu Wärmerückgewinnung, Planung, Installation und Nachrüstung.",
+  "banner": "6380a9e31c4c730021847824",
+  "credit": "© WOLF"
+ },
+ "leistungen/planungshilfen": {
+  "title": "Bad oder Heizung anfragen",
+  "description": "Schildern Sie WLD GmbH in Kempten Ihr Bad- oder Heizungsprojekt in wenigen Schritten und erhalten Sie eine persönliche Beratung.",
+  "banner": "63850061d132610021a1a885",
+  "credit": ""
+ },
+ "leistungen/planungshilfen/badanfrage-assistent": {
+  "title": "Badanfrage",
+  "description": "Neues Bad oder Badsanierung geplant? Mit wenigen Angaben starten Sie Ihre Anfrage bei WLD GmbH in Kempten.",
+  "banner": "639630077a09b6001ad6bdec",
+  "credit": ""
+ },
+ "leistungen/planungshilfen/heizungsanfrage-assistent": {
+  "title": "Heizungsanfrage",
+  "description": "Neue Heizung oder Wärmepumpe geplant? Mit wenigen Angaben starten Sie Ihre Anfrage bei WLD GmbH in Kempten.",
+  "banner": "698eef2f52b84f001b8b0893",
+  "credit": ""
+ },
+ "leistungen/reparaturen": {
+  "title": "Reparaturen an Heizung und Sanitär",
+  "description": "Ob Instandhaltungsreparaturen oder schnelle Hilfe bei einem Versicherungsschaden – wir reparieren fachgerecht. Darauf können Sie sich verlassen.",
+  "banner": "63d2924018b108001a23a94c",
+  "credit": "© Vitalii – stock.adobe.com"
+ },
+ "leistungen/reparaturen/versicherungsschaeden": {
+  "title": "Wasserschaden und Versicherungsschäden",
+  "description": "Bevor Versicherungsschäden wie ein Wasserrohrbruch, ein Elementarschaden oder Ähnliches repariert werden können, brauchen Sie das Okay Ihrer Versicherung.",
+  "banner": "65f84cdc12e7f90021969aa9",
+  "credit": "© new africa – stock.adobe.com"
+ },
+ "leistungen/service/angebotsanfrage": {
+  "title": "Angebot anfragen",
+  "description": "Fordern Sie ein Angebot von WLD GmbH in Kempten an: für Heizung, Bad, Photovoltaik und Haustechnik.",
+  "banner": "63d7017d3666dc001a72bdaa",
+  "credit": ""
+ },
+ "leistungen/service/reparaturauftrag": {
+  "title": "Reparatur anfragen",
+  "description": "Reparatur an Heizung oder Sanitär nötig? Beschreiben Sie WLD GmbH in Kempten kurz das Problem.",
+  "banner": "63d2929a4a289d001a16d096",
+  "credit": "© Ivan Kruk – stock.adobe.com"
+ },
+ "leistungen/waermepumpe-pv": {
+  "title": "Wärmepumpe & Photovoltaik",
+  "description": "Wärmepumpe, Photovoltaik und die Kombination aus beidem: WLD GmbH in Kempten plant und installiert Ihr Energiekonzept.",
+  "banner": "63d382093666dc001a71f2cc",
+  "credit": "© lovelyday12 – stock.adobe.com"
+ },
+ "monteur-shk-mwd": {
+  "title": "Monteur SHK (m/w/d) in Kempten",
+  "description": "Als Monteur SHK (m/w/d) bei WLD GmbH in Kempten: 38,5-Stunden-Woche, 30 Tage Urlaub, eigenes Dienstfahrzeug für Außeneinsätze.",
+  "banner": "62ff62ce618488001a10bfec",
+  "credit": "",
+  "job": {
+   "datePosted": "2026-10-01",
+   "validThrough": "2026-12-31"
+  }
+ },
+ "news": {
+  "title": "Aktuelles aus Bad und Heizung",
+  "description": "Neuheiten und Wissenswertes zu Bad, Armaturen, Wärmepumpe und Hybridheizung, ausgewählt von WLD GmbH in Kempten.",
+  "banner": "",
+  "credit": ""
+ },
+ "news/broetje_kit65": {
+  "title": "Hybridheizung: Schnittstelle zwischen Gas-Brennwertkessel und Wärmepumpe mit dem Kit 65 – BRÖTJE",
+  "description": "",
+  "banner": "667058bb4088b4001badb8a0",
+  "credit": ""
+ },
+ "news/broetje_waermepumpe_eco1": {
+  "title": "Neue Monoblock-Wärmepumpe mit viel Leistung – Brötje",
+  "description": "",
+  "banner": "65f7ee5ba01fbd0021ae6408",
+  "credit": ""
+ },
+ "news/elements-sunshower-kampagne": {
+  "title": "ELEMENTS Sunshower Kampagne",
+  "description": "",
+  "banner": "",
+  "credit": ""
+ },
+ "news/gas-hybridheizung": {
+  "title": "Was ist eine Gas-Hybridheizung?",
+  "description": "",
+  "banner": "634919042fd3fd00215abce0",
+  "credit": ""
+ },
+ "news/geberit-caluna": {
+  "title": "Geberit Caluna: Qualität, Auswahl und Ästhetik",
+  "description": "",
+  "banner": "697c5c95efdda9001b57abdd",
+  "credit": ""
+ },
+ "news/geberit-cleanline50-sigma70": {
+  "title": "Geberit CleanLine50 und Sigma70 erhalten Red Dot Award",
+  "description": "",
+  "banner": "6702f46eba5cbe001b46fd47",
+  "credit": ""
+ },
+ "news/geberit-hochwasser-in-deutschland": {
+  "title": "Hochwasser in Deutschland – Geberit",
+  "description": "",
+  "banner": "676319a0d7ecc0001b009caf",
+  "credit": ""
+ },
+ "news/gessi-incastri": {
+  "title": "Gessi Incastri – Architektur, die Wasser formt",
+  "description": "",
+  "banner": "6977520f30555f001b3d10ab",
+  "credit": ""
+ },
+ "news/gessi-inverso": {
+  "title": "Armaturen mit Metalloberflächen – GESSI Inverso",
+  "description": "",
+  "banner": "67654e11db6997001b00605e",
+  "credit": ""
+ },
+ "news/gessi-ventaglio": {
+  "title": "Symbol für Feinheit – GESSI Ventaglio",
+  "description": "",
+  "banner": "66e22266804bd3001b6111da",
+  "credit": ""
+ },
+ "news/gessi-via-meravigli-emporio": {
+  "title": "Armaturenkollektion in raffinierter Eleganz – GESSI Emporio",
+  "description": "",
+  "banner": "683b422f9dd04d001b191a22",
+  "credit": ""
+ },
+ "news/gessi-vita": {
+  "title": "Küchenmixer mit digitalem Interface – GESSI Vita",
+  "description": "",
+  "banner": "66afefe346d14d001b747b83",
+  "credit": ""
+ },
+ "news/gessi316edelstahl-armaturen": {
+  "title": "Exklusive Edelstahl-Armaturen – Gessi 316",
+  "description": "",
+  "banner": "63493971aa33ab0021728646",
+  "credit": ""
+ },
+ "news/keuco-aveno": {
+  "title": "Stabile Accessoires zum Kleben – KEUCO AVENO",
+  "description": "",
+  "banner": "68e8fa54b25d33001bbc4d08",
+  "credit": ""
+ },
+ "news/keuco-axess": {
+  "title": "Barrierefreie Badaccessories – KEUCO Axess",
+  "description": "",
+  "banner": "64df870967b5da0021edbdf8",
+  "credit": ""
+ },
+ "news/keuco-blue": {
+  "title": "Nachhaltiger Verbrauch und klassische Silhouette – KEUCO Plan blue",
+  "description": "",
+  "banner": "676576de167712001b1c6b64",
+  "credit": ""
+ },
+ "news/keuco-edition11art": {
+  "title": "Perfekte Farbharmonie – KEUCO Edition 11 Art",
+  "description": "",
+  "banner": "683b49414b77c9001b45764f",
+  "credit": ""
+ },
+ "news/keuco-led-spiegel": {
+  "title": "LED Spiegel mit anpassbarer Farbtemperatur & Spiegelheizung",
+  "description": "",
+  "banner": "6912329d08be47001b804502",
+  "credit": ""
+ },
+ "news/keuco-phoenix": {
+  "title": "Spiegelschrank mit praktischen Features – KEUCO PHÖNIX",
+  "description": "",
+  "banner": "68e8f4a98f9b5a001bb014b6",
+  "credit": ""
+ },
+ "news/keuco-plan-sensorspender": {
+  "title": "Sensorspender ermöglicht einfachste Handhabung und beste Hygiene – KEUCO PLAN",
+  "description": "",
+  "banner": "66f8f803a10d73001b8ccd21",
+  "credit": ""
+ },
+ "news/keuco-royal-lumos-spiegelschrank": {
+  "title": "Spiegelschrank: Geringe Tiefe – großer Komfort – KEUCO ROYAL LUMOS",
+  "description": "",
+  "banner": "66f8f0ac9cbd4e001bfd23a9",
+  "credit": ""
+ },
+ "news/keuco-somaris": {
+  "title": "Spiegelschrank: Klarer Look für Puristen – KEUCO SOMARIS",
+  "description": "",
+  "banner": "66167a8ef8508c002115b1d3",
+  "credit": ""
+ },
+ "news/keucoblackselection": {
+  "title": "Schwarze Akzente im Bad – KEUCO BLACK SELECTION",
+  "description": "",
+  "banner": "63340c1dd77f96001a3650e4",
+  "credit": ""
+ },
+ "news/kuechenarmaturen-mit-funktion": {
+  "title": "Küchenarmaturen mit Funktion: Was ist sinnvoll?",
+  "description": "",
+  "banner": "686c110d79ac5a001b3a49b4",
+  "credit": ""
+ },
+ "news/rehau_reguard_wassersicherheitssystem": {
+  "title": "RE.GUARD Wassersicherheitssystem – REHAU",
+  "description": "",
+  "banner": "66f95d2c650c59001b1a9d53",
+  "credit": ""
+ },
+ "news/vigourvoguedoppelwaschtischschale": {
+  "title": "Elegante Doppelwaschtischschale – VIGOUR",
+  "description": "",
+  "banner": "63493fee4aa94c0021c4d06b",
+  "credit": ""
+ },
+ "ueber-uns": {
+  "title": "Über uns: Ihr SHK-Fachbetrieb in Kempten",
+  "description": "Lernen Sie WLD GmbH kennen: Fachbetrieb für Wärmepumpe, PV, Heizung und Bad in Kempten, für Privat- und Gewerbekunden.",
+  "banner": "64ae41b0f565ed002179cd34",
+  "credit": "© SkyLine – stock.adobe.com"
+ },
+ "ueber-uns/ausbildung": {
+  "title": "SHK-Ausbildung in Kempten",
+  "description": "Starte deine Ausbildung zum Anlagenmechaniker SHK (m/w/d) bei WLD GmbH in Kempten. Jetzt online bewerben.",
+  "banner": "63850d8800ea8b0021cc0661",
+  "credit": "© digitalfoto105 – stock.adobe.com"
+ },
+ "ueber-uns/jobs": {
+  "title": "SHK-Jobs in Kempten",
+  "description": "Offene Stellen bei WLD GmbH in Kempten: Kundendienst und Monteur SHK (m/w/d). 38,5-Stunden-Woche, 30 Tage Urlaub, Bezahlung über Tarif.",
+  "banner": "69ebb0bdb3faecef352cc98b",
+  "credit": ""
+ },
+ "ueber-uns/partner": {
+  "title": "Unsere Partner und Marken",
+  "description": "Geberit, Gessi, hansgrohe, iDM, KEUCO, NIBE, Viessmann, Villeroy & Boch: Mit diesen Marken arbeitet WLD GmbH in Kempten.",
+  "banner": "638507ead12e6200217e461e",
+  "credit": "© vectorfusionart – stock.adobe.com"
+ }
+}
