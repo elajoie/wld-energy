@@ -2,12 +2,16 @@
 """Builds the static site: content/*.html + pages.json + site.json -> docs/
 
 Needs only Python 3.8+. Run:  python3 build.py
+Preview for a subfolder:      python3 build.py --preview wld   -> preview/wld/
+  (adds a "draft" bar and noindex, leaves out structured data)
 """
-import html, json, os, re, shutil
+import html, json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-OUT = ROOT / "docs"
+PREVIEW = sys.argv[sys.argv.index("--preview") + 1].strip("/") if "--preview" in sys.argv else ""
+BASE = f"/{PREVIEW}/" if PREVIEW else "/"
+OUT = ROOT / "preview" / PREVIEW if PREVIEW else ROOT / "docs"
 SITE = json.loads((ROOT / "site.json").read_text("utf-8"))
 PAGES = json.loads((ROOT / "pages.json").read_text("utf-8"))
 SIZES = json.loads((ROOT / "images.json").read_text("utf-8"))
@@ -192,6 +196,8 @@ def short(p):
 
 
 def jsonld(path):
+    if PREVIEW:
+        return '<meta name="robots" content="noindex, nofollow">\n'
     days = [("Monday Tuesday Wednesday Thursday".split(), "07:00", "16:00"), (["Friday"], "07:00", "12:00")]
     org = {"@context": "https://schema.org", "@type": "HVACBusiness", "@id": SITE["base_url"] + "/#business", "name": SITE["name"],
            "url": SITE["base_url"] + "/", "logo": SITE["base_url"] + "/assets/img/logo.png", "image": SITE["base_url"] + "/assets/img/og.jpg",
@@ -265,6 +271,8 @@ def render(path):
         crumb = f'<nav class="crumbs wrap" aria-label="Brotkrumen"><ol><li><a href="{root}">Startseite</a></li>{links}<li aria-current="page">{e(short(path))}</li></ol></nav>\n'
     n = SITE["notice"]
     note = f'<div class="notice" data-from="{n["from"]}" data-until="{n["until"]}" hidden><p class="wrap">{e(n["text"])}' + (f' <a href="tel:{SITE["emergency_phone"].replace(" ", "")}">{SITE["emergency_phone"]}</a>' if SITE["emergency_phone"] else "") + "</p></div>\n" if n.get("text") else ""
+    if PREVIEW:
+        note = f'<div class="draft"><p class="wrap">Entwurf: unverbindliche Vorschau, nicht die offizielle Website. Offiziell: <a href="{SITE["base_url"]}/">wld-energy.de</a></p></div>\n' + note
     home = root or "./"
     return f'''<!DOCTYPE html>
 <html lang="de">
@@ -312,6 +320,9 @@ def render(path):
 
 
 def main():
+    if PREVIEW:
+        shutil.rmtree(OUT, ignore_errors=True)
+        shutil.copytree(ROOT / "docs" / "assets", OUT / "assets")
     for p in OUT.iterdir():                       # keep assets, rebuild everything else
         if p.name not in ("assets", "CNAME", ".nojekyll"):
             shutil.rmtree(p) if p.is_dir() else p.unlink()
@@ -326,9 +337,13 @@ def main():
         (d / "index.html").write_text(f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Weiterleitung</title><link rel="canonical" href="{url(new)}"><meta http-equiv="refresh" content="0; url={t}"></head><body><p><a href="{t}">Weiter zur Seite</a></p></body></html>\n', "utf-8")
     # 404 pages are served from any depth, so they use absolute paths
     PAGES["404"] = {"title": "Seite nicht gefunden", "description": "Diese Seite gibt es auf wld-energy.de nicht (mehr).", "banner": "", "credit": ""}
-    nf = render("404").replace('"../', '"/').replace(f'<link rel="canonical" href="{url("404")}">', '<meta name="robots" content="noindex">')
+    nf = render("404").replace('"../', f'"{BASE}').replace(f'<link rel="canonical" href="{url("404")}">', '<meta name="robots" content="noindex">')
     (OUT / "404.html").write_text(nf, "utf-8")
     del PAGES["404"]
+    if PREVIEW:
+        (OUT / ".htaccess").write_text(f"ErrorDocument 404 {BASE}404.html\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n", "utf-8")
+        print(f"Vorschau: {len(PAGES)} Seiten -> {OUT}")
+        return
     urls = "".join(f"<url><loc>{url(p)}</loc></url>\n" for p in PAGES)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', "utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE["base_url"]}/sitemap.xml\n', "utf-8")

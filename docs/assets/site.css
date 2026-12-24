@@ -17,6 +17,7 @@ main>section{padding:clamp(2.25rem,5vw,4rem) 0}main>section.alt{background:var(-
 .btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--blue);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--blue);border-radius:6px;padding:.7rem 1.2rem;margin:.25rem .4rem .25rem 0;font:inherit;font-weight:700;cursor:pointer}
 .btn:hover{background:#8bb8ff;border-color:#8bb8ff}.btn[href^="#"]{background:transparent;color:var(--text);border-color:var(--line);font-weight:600;padding:.45rem .9rem}.btn[href^="#"]:hover{border-color:var(--blue)}.btn.ghost{background:transparent;color:var(--text);border-color:var(--blue)}.btn.ghost:hover{background:#6aa3fd26}
 .notice{background:var(--blue);color:var(--ink);font-weight:600}.notice p{padding:.6rem 0;margin-block:0;max-width:none}.notice a{color:inherit}
+.draft{background:#ffd34d;color:#1a1400;font-weight:600}.draft p{padding:.5rem 0;margin-block:0;max-width:none}.draft a{color:inherit}
 .top{background:var(--head);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:84px}
 .logo img{width:128px}
