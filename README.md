@@ -18,7 +18,12 @@ python3 check.py    # checks links, titles, headings, alt texts
 python3 -m http.server -d docs 8000   # preview at http://localhost:8000
 ```
 
-Preview at lajoie.de/wld: `./deploy-preview.sh` builds a marked, noindex draft and uploads it by SFTP (you enter your own login).
+Preview at lajoie.de/wld: `./deploy-preview.sh` builds a marked, noindex draft and uploads it with `lftp` (it asks for the password).
+The normal lajoie.de upload uses `mirror --delete`, which would remove `/wld`. Add `--exclude ^wld/` to it:
+
+```sh
+lftp -p 22 -u lajoie sftp://www304.your-server.de -e "mirror -R --delete --exclude ^wld/ --verbose _site/ public_html/; bye"
+```
 
 Never edit HTML in `docs/` directly, the next build overwrites it. Upload the contents of `docs/` to any web server.
 Set the server's 404 page to `/404.html`.
