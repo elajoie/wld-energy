@@ -28,5 +28,11 @@ for p, t in pages.items():
         if q.is_dir(): q = q / "index.html"
         if not q.exists(): err.append(f"{n}: Link ins Leere {h}")
         elif a and q.suffix == ".html" and f'id="{a}"' not in pages.get(q, q.read_text("utf-8")): err.append(f"{n}: Sprungziel fehlt {h}")
+GERMAN = re.compile(r"\b(und|oder|nicht|Ihre?|Sie|für|mit|wir|werden)\b")
+for p, t in pages.items():
+    n = str(p.relative_to(O))
+    if n[:3] in ("en/", "fr/") and "impressum" not in n:
+        v = re.sub(r"<script.*?</script>|<[^>]+>", " ", t, flags=re.S).replace("aufschiebende oder auflösende", "")
+        err += [f"{n}: deutscher Text: …{html.unescape(v[max(0, m.start() - 30):m.end() + 30]).strip()}…" for m in list(GERMAN.finditer(v))[:1]]
 err += [f"Titel doppelt: {k}" for k, v in titles.items() if v > 1] + [f"Beschreibung doppelt: {k}" for k, v in descs.items() if v > 1]
 print("\n".join(err) or f"OK: {len(pages)} Dateien geprüft"); sys.exit(bool(err))

@@ -31,18 +31,18 @@
       ev.preventDefault();
       var status = f.querySelector('.status');
       if (f.dataset.mode === 'post') {
-        status.textContent = 'Wird gesendet …';
+        status.textContent = f.dataset.sending;
         fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } }).then(function (r) {
           if (!r.ok) throw new Error(r.status);
-          f.reset(); status.textContent = 'Vielen Dank, Ihre Nachricht ist angekommen.';
-        }).catch(function () { status.textContent = 'Das hat nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie an ' + f.dataset.email + '.'; });
+          f.reset(); status.textContent = f.dataset.ok;
+        }).catch(function () { status.textContent = f.dataset.fail + ' ' + f.dataset.email + '.'; });
         return;
       }
       var vals = {}, lines = [];
       new FormData(f).forEach(function (v, k) { if (String(v).trim()) vals[k] = vals[k] ? vals[k] + ', ' + v : v; });
       Object.keys(vals).forEach(function (k) { lines.push(k + ': ' + vals[k]); });
       location.href = 'mailto:' + f.dataset.email + '?subject=' + encodeURIComponent(f.dataset.subject + ' über die Website') + '&body=' + encodeURIComponent(lines.join('\r\n'));
-      status.textContent = 'Ihr E-Mail-Programm wird geöffnet. Bitte senden Sie die Nachricht dort ab.';
+      status.textContent = f.dataset.mail;
     });
   });
 })();

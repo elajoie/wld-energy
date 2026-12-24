@@ -18,14 +18,60 @@ SIZES = json.loads((ROOT / "images.json").read_text("utf-8"))
 ICONS = json.loads((ROOT / "icons.json").read_text("utf-8"))
 e = html.escape
 
+# ---------------------------------------------------------------- languages
+# German is the source. Other languages come from i18n/<lang>.json, keyed by the German text.
+LANGS = {"de": "Deutsch", "en": "English", "fr": "Français"}
+I18N = {l: json.loads((ROOT / "i18n" / f"{l}.json").read_text("utf-8")) for l in LANGS if l != "de"}
+LOCALES = {"de": "de_DE", "en": "en_GB", "fr": "fr_FR"}
+LANG = "de"
+MISSING = set()
+BLOCK = re.compile(r"(<(p|h1|h2|h3|h4|li|summary|td|th|blockquote)(?:\s[^>]*)?>)((?:(?!</?(?:p|h1|h2|h3|h4|li|ul|ol|summary|td|th|blockquote|div|section|details)\b).)*?)(?=</?(?:p|h1|h2|h3|h4|li|ul|ol|summary|td|th|blockquote|div|section|details)\b)", re.S)
+LABEL = re.compile(r'(<a class="btn[^>]*>|<span class="more">)([^<]+)(?=<)')
+ALT = re.compile(r'(\balt=")([^"]+)(?=")')
+
+
+def tr(s):
+    """Translate one German text; build fails if a translation is missing."""
+    if LANG == "de":
+        return s
+    k = re.sub(r"\s+", " ", s).strip()
+    if k in I18N[LANG]["text"]:
+        return I18N[LANG]["text"][k]
+    if re.fullmatch(r"[\d\s]*|(Logo|©).*", k) or not re.search(r"[^\W\d_]", re.sub(r"<[^>]+>|\{\{[^}]*\}\}", "", k)):
+        return s
+    MISSING.add((LANG, k))
+    return s
+
+
+def translate(t, gallery=False):
+    t = BLOCK.sub(lambda m: m[1] + tr(m[3]), t)
+    t = LABEL.sub(lambda m: m[1] + tr(m[2]), t)
+    if gallery:  # product photos: the caption next to them says it all
+        return ALT.sub(lambda m: m[1], t)
+    return ALT.sub(lambda m: m[1] + tr(m[2]), t)
+
+
+def meta(path):
+    return PAGES[path] if LANG == "de" else {**PAGES[path], **I18N[LANG]["pages"][path]}
+
+
+def has(path, lang):
+    return lang == "de" or path in I18N[lang]["pages"]
+
+
+def loc(path, lang):
+    """Folder of a page in a language, relative to the site root."""
+    p = "" if path == "index" else path + "/"
+    return ("" if lang == "de" else lang + "/") + p
+
 
 def rel(path):
     """Prefix from a page folder back to the site root, so any base URL works."""
     return "" if path == "index" else "../" * (path.count("/") + 1)
 
 
-def url(path):
-    return SITE["base_url"] + "/" + ("" if path == "index" else path + "/")
+def url(path, lang=None):
+    return SITE["base_url"] + "/" + loc(path, lang or LANG)
 
 
 def href(root, target):
@@ -40,7 +86,15 @@ def icon(name):
 
 
 def body_of(path):
-    return (ROOT / "content" / f"{path}.html").read_text("utf-8")
+    if LANG != "de":
+        own = ROOT / "i18n" / LANG / f"{path}.html"
+        if own.exists():
+            return own.read_text("utf-8")
+    t = (ROOT / "content" / f"{path}.html").read_text("utf-8")
+    if LANG != "de":
+        t = re.sub(r'<section[^>]*id="news">.*?</section>\n?', "", t, flags=re.S)
+        t = translate(t, gallery="musterbaeder" in path)
+    return t
 
 
 def plain(t):
@@ -48,30 +102,34 @@ def plain(t):
 
 
 def description(path):
-    d = PAGES[path]["description"]
+    d = meta(path)["description"]
     if not d:
-        d = next((p for p in map(plain, re.findall(r"<p>(.*?)</p>", body_of(path), re.S)) if len(p) > 60), PAGES[path]["title"])
+        d = next((p for p in map(plain, re.findall(r"<p>(.*?)</p>", body_of(path), re.S)) if len(p) > 60), meta(path)["title"])
     return d if len(d) <= 160 else d[:157].rsplit(" ", 1)[0].rstrip(",;:–-. ") + " …"
 
 
 # ---------------------------------------------------------------- forms
-def field(label, name, kind="text", required=False, auto="", wide=False, options=()):
+def field(*a, **k):
+    return lambda: field_html(*a, **k)
+
+
+def field_html(label, name, kind="text", required=False, auto="", wide=False, options=()):
     r = " required" if required else ""
     star = " *" if required else ""
     a = f' autocomplete="{auto}"' if auto else ""
     c = ' class="wide"' if wide else ""
     i = "f-" + re.sub(r"\W+", "-", name.lower())
     if kind == "select":
-        o = "".join(f"<option>{e(x)}</option>" for x in options)
-        ctl = f'<select id="{i}" name="{e(name)}"{r}><option value="">Bitte auswählen</option>{o}</select>'
+        o = "".join(f'<option value="{e(x)}">{e(tr(x))}</option>' for x in options)
+        ctl = f'<select id="{i}" name="{e(name)}"{r}><option value="">{e(tr("Bitte auswählen"))}</option>{o}</select>'
     elif kind == "textarea":
         ctl = f'<textarea id="{i}" name="{e(name)}" rows="6"{r}></textarea>'
     elif kind == "checks":
-        o = "".join(f'<label class="check"><input type="checkbox" name="{e(name)}" value="{e(x)}"> {e(x)}</label>' for x in options)
-        return f'<fieldset class="wide"><legend>{e(label)}</legend>{o}</fieldset>'
+        o = "".join(f'<label class="check"><input type="checkbox" name="{e(name)}" value="{e(x)}"> {e(tr(x))}</label>' for x in options)
+        return f'<fieldset class="wide"><legend>{e(tr(label))}</legend>{o}</fieldset>'
     else:
         ctl = f'<input id="{i}" name="{e(name)}" type="{kind}"{r}{a}>'
-    return f'<div{c}><label for="{i}">{e(label)}{star}</label>{ctl}</div>'
+    return f'<div{c}><label for="{i}">{e(tr(label))}{star}</label>{ctl}</div>'
 
 
 NAME = [field("Vorname", "Vorname", required=True, auto="given-name"), field("Nachname", "Nachname", required=True, auto="family-name")]
@@ -115,23 +173,26 @@ def form(kind, root):
     ep = SITE["form_endpoint"]
     action = ep or f'mailto:{SITE["email"]}?subject={subject.replace(" ", "%20")}'
     mode = 'data-mode="post"' if ep else 'data-mode="mail" enctype="text/plain"'
-    hint = ("" if ep else '<p class="hint wide">Beim Absenden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht. '
-            "Dort können Sie Fotos oder Unterlagen anhängen. Öffnet sich nichts? Rufen Sie uns an oder schreiben Sie an "
-            f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>')
-    return (f'<form class="form" method="post" action="{e(action)}" {mode} data-subject="{e(subject)}" data-email="{SITE["email"]}">'
-            + "".join(fields)
-            + f'<p class="hint wide">Mit * markierte Felder sind Pflichtangaben. Hinweise zum Umgang mit Ihren Daten finden Sie in der <a href="{root}datenschutz/">Datenschutzerklärung</a>.</p>'
-            + hint + f'<div class="wide"><button class="btn" type="submit">{"Absenden" if ep else "E-Mail erstellen"}</button> <span class="status" role="status"></span></div></form>')
+    mail = f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>'
+    hint = "" if ep else '<p class="hint wide">' + e(tr("Beim Absenden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht. Dort können Sie Fotos oder Unterlagen anhängen. Öffnet sich nichts? Rufen Sie uns an oder schreiben Sie an")) + f" {mail}.</p>"
+    if LANG != "de":
+        subject += f" ({LANGS[LANG]})"
+    msgs = {"sending": "Wird gesendet …", "ok": "Vielen Dank, Ihre Nachricht ist angekommen.", "fail": "Das hat nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie an", "mail": "Ihr E-Mail-Programm wird geöffnet. Bitte senden Sie die Nachricht dort ab."}
+    data = "".join(f' data-{k}="{e(tr(v))}"' for k, v in msgs.items())
+    return (f'<form class="form" method="post" action="{e(action)}" {mode} data-subject="{e(subject)}" data-email="{SITE["email"]}"{data}>'
+            + "".join(f() for f in fields)
+            + f'<p class="hint wide">{e(tr("Mit * markierte Felder sind Pflichtangaben. Hinweise zum Umgang mit Ihren Daten finden Sie in der"))} <a href="{root}datenschutz/">{e(tr("Datenschutzerklärung") if LANG != "de" else "Datenschutzerklärung")}</a>.</p>'
+            + hint + f'<div class="wide"><button class="btn" type="submit">{e(tr("Absenden" if ep else "E-Mail erstellen"))}</button> <span class="status" role="status"></span></div></form>')
 
 
 # ---------------------------------------------------------------- shared blocks
 def contactbox(root):
-    h = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in SITE["hours"])
-    em = f'<p><strong>Notfall außerhalb der Zeiten:</strong> <a href="tel:{SITE["emergency_phone"].replace(" ", "")}">{SITE["emergency_phone"]}</a></p>' if SITE["emergency_phone"] else ""
+    h = "".join(f"<dt>{tr(a)}</dt><dd>{tr(b)}</dd>" for a, b in SITE["hours"])
+    em = f'<p><strong>{tr("Notfall außerhalb der Zeiten:")}</strong> <a href="tel:{SITE["emergency_phone"].replace(" ", "")}">{SITE["emergency_phone"]}</a></p>' if SITE["emergency_phone"] else ""
     q = f'{SITE["street"]}, {SITE["zip"]} {SITE["city"]}'
     return (f'<div class="contactbox"><p><strong>{SITE["name"]}</strong><br>{SITE["street"]}<br>{SITE["zip"]} {SITE["city"]}</p>'
             f'<p><a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>{em}'
-            f'<dl>{h}</dl><p><a href="https://maps.google.com/maps?q={q.replace(" ", "%20")}" target="_blank" rel="noopener">Route planen (Google Maps)</a></p></div>')
+            f'<dl>{h}</dl><p><a href="https://maps.google.com/maps?q={q.replace(" ", "%20")}" target="_blank" rel="noopener">{tr("Route planen (Google Maps)")}</a></p></div>')
 
 
 NEWS_FIRST = ["news/broetje_waermepumpe_eco1", "news/broetje_kit65", "news/rehau_reguard_wassersicherheitssystem"]
@@ -168,15 +229,20 @@ def images(t, root):
     return re.sub(r'<img src="\{\{img:([0-9a-f]{24})\}\}"[^>]*>', one, t)
 
 
+def navlabel(s):
+    """Shorter wording for the menu, if the language file has one."""
+    return I18N[LANG]["text"].get("Menü: " + s) or tr(s) if LANG != "de" else s
+
+
 def nav(path, root):
     out = ""
     for n, (label, target, subs) in enumerate(SITE["nav"]):
         here = path == target or any(path == s for _, s in subs)
         c = ' class="here"' if here else ""
         cur = ' aria-current="page"' if path == target else ""
-        li = "".join(f'<li><a href="{root}{s}/"{chr(32) + "aria-current=" + chr(34) + "page" + chr(34) if path == s else ""}>{e(l)}</a></li>' for l, s in subs)
-        out += (f'<li{c}><a href="{root}{target}/"{cur}>{e(label)}</a>'
-                f'<button type="button" class="sub" aria-expanded="false" aria-controls="sub{n}" aria-label="Untermenü {e(label)}">{icon("chevron-down")}</button>'
+        li = "".join(f'<li><a href="{root}{s}/"{chr(32) + "aria-current=" + chr(34) + "page" + chr(34) if path == s else ""}>{e(tr(l))}</a></li>' for l, s in subs if has(s, LANG))
+        out += (f'<li{c}><a href="{root}{target}/"{cur}>{e(navlabel(label))}</a>'
+                f'<button type="button" class="sub" aria-expanded="false" aria-controls="sub{n}" aria-label="{tr("Untermenü")} {e(tr(label))}">{icon("chevron-down")}</button>'
                 f'<ul id="sub{n}">{li}</ul></li>')
     return out
 
@@ -192,7 +258,7 @@ def crumbs(path):
 
 
 def short(p):
-    return re.sub(r" (in|im) (Kempten|SHK).*$", "", PAGES[p]["title"].split(":")[0])
+    return re.sub(r",? (in|im|à|dans) (Kempten|SHK|plumbing|le sanitaire).*$|, Kempten$", "", re.split(r"\s?:", meta(p)["title"])[0])
 
 
 def jsonld(path):
@@ -208,11 +274,11 @@ def jsonld(path):
     data = [org] if path in ("index", "kontakt") else []
     cr = crumbs(path)
     if path != "index":
-        items = [("Startseite", "index")] + [(short(p), p) for p in cr] + [(short(path), path)]
+        items = [(tr("Startseite"), "index")] + [(short(p), p) for p in cr] + [(short(path), path)]
         data.append({"@context": "https://schema.org", "@type": "BreadcrumbList",
                      "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": url(p)} for i, (n, p) in enumerate(items)]})
     job = PAGES[path].get("job")
-    if job:
+    if job and LANG == "de":
         body = body_of(path)
         title = plain(re.search(r"<h1>(.*?)</h1>", body, re.S)[1])
         desc = re.sub(r"\s*\n\s*", "", "".join(re.findall(r"<h3>.*?</h3>\s*<ul>.*?</ul>", body, re.S)))
@@ -222,14 +288,14 @@ def jsonld(path):
     return "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for d in data)
 
 
-def hero(root):
+def hero(root, aroot):
     s = SIZES["6b1fee81d80369da2bca43dc"]
     return f'''<section class="hero">
-<img src="{root}assets/img/{s["file"]}" alt="" width="{s["w"]}" height="{s["h"]}" fetchpriority="high">
-<div class="wrap"><p class="kicker">Ihre Wärme. Unsere Kompetenz.</p>
-<h1>Ihr Fachbetrieb aus Kempten für erneuerbare Energien</h1>
-<p>Wärmepumpe, Photovoltaik, Heizung und Bad aus einer Hand. Im ganzen Allgäu, von Memmingen bis Füssen.</p>
-<p class="actions"><a class="btn" href="{root}leistungen/planungshilfen/heizungsanfrage-assistent/">Wärmepumpe anfragen</a>
+<img src="{aroot}assets/img/{s["file"]}" alt="" width="{s["w"]}" height="{s["h"]}" fetchpriority="high">
+<div class="wrap"><p class="kicker">{tr("Ihre Wärme. Unsere Kompetenz.")}</p>
+<h1>{tr("Ihr Fachbetrieb aus Kempten für erneuerbare Energien")}</h1>
+<p>{tr("Wärmepumpe, Photovoltaik, Heizung und Bad aus einer Hand. Im ganzen Allgäu, von Memmingen bis Füssen.")}</p>
+<p class="actions"><a class="btn" href="{root}leistungen/planungshilfen/heizungsanfrage-assistent/">{tr("Wärmepumpe anfragen")}</a>
 <a class="btn ghost" href="tel:{SITE["phone_link"]}">{icon("phone")} {SITE["phone"]}</a></p></div>
 </section>
 '''
@@ -247,89 +313,121 @@ def banner(path, root):
 def cta(path, root):
     if path in ("kontakt", "impressum", "datenschutz", "barrierefreiheitserklaerung") or "{{form" in body_of(path):
         return ""
-    return f'''<section class="cta"><div class="wrap"><h2>Sprechen Sie mit uns</h2>
-<p>Wir beraten Sie persönlich in Kempten und im Allgäu.</p>
-<p class="actions"><a class="btn" href="{root}kontakt/">Anfrage senden</a> <a class="btn ghost" href="tel:{SITE["phone_link"]}">{icon("phone")} {SITE["phone"]}</a></p></div></section>
+    return f'''<section class="cta"><div class="wrap"><h2>{tr("Sprechen Sie mit uns")}</h2>
+<p>{tr("Wir beraten Sie persönlich in Kempten und im Allgäu.")}</p>
+<p class="actions"><a class="btn" href="{root}kontakt/">{tr("Anfrage senden")}</a> <a class="btn ghost" href="tel:{SITE["phone_link"]}">{icon("phone")} {SITE["phone"]}</a></p></div></section>
 '''
 
 
+def switcher(path, aroot):
+    """Same page in the other languages; German-only pages lead to the other home page."""
+    out = ""
+    for l, name in LANGS.items():
+        cur = ' aria-current="true"' if l == LANG else ""
+        t = aroot + loc(path if has(path, l) and path != "404" else "index", l)
+        out += f'<a href="{t or "./"}" lang="{l}" hreflang="{l}" title="{name}" aria-label="{name}"{cur}>{l.upper()}</a>'
+    return f'<div class="langs" role="group" aria-label="{tr("Sprache")}">{out}</div>'
+
+
 def render(path):
-    root, m = rel(path), PAGES[path]
+    root, m = rel(path), meta(path)                    # root: home of this language
+    aroot = root if LANG == "de" else "../" + root     # aroot: site root with the assets
     t = body_of(path)
     t = re.sub(r"\{\{newslist:(\w+)\}\}", lambda x: newslist(x[1], root), t)
     t = re.sub(r"\{\{form:(\w+)\}\}", lambda x: form(x[1], root), t)
     t = t.replace("{{contactbox}}", contactbox(root))
     t = re.sub(r"\{\{icon:([\w-]+)\}\}", lambda x: icon(x[1]), t)
-    t = images(t, root)
-    t = re.sub(r'href="\{\{root\}\}([^"]*)"', lambda x: f'href="{href(root, x[1])}"', t)
+    t = images(t, aroot)
+    t = t.replace("{{root}}assets/", aroot + "assets/")
+
+    def go(x):
+        p = x[1].split("#")[0].strip("/")
+        if LANG != "de" and p in PAGES and not has(p, LANG):
+            return f'hreflang="de" href="{href(aroot, x[1])}"'
+        return f'href="{href(root, x[1])}"'
+    t = re.sub(r'href="\{\{root\}\}([^"]*)"', go, t)
+    t = re.sub(r'href="\{\{de\}\}([^"]*)"', lambda x: f'href="{href(aroot, x[1])}"', t)
     title = m["title"] + (" | WLD GmbH" if "WLD" not in m["title"] else "")
     desc = description(path)
     og = SIZES[m["banner"]]["file"] if m["banner"] else "og.jpg"
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(path, l)}">\n' for l in LANGS if has(path, l)) if path != "404" else ""
+    if alts:
+        alts += f'<link rel="alternate" hreflang="x-default" href="{url(path, "de")}">\n'
     crumb = ""
     if path != "index":
         links = "".join(f'<li><a href="{root}{p}/">{e(short(p))}</a></li>' for p in crumbs(path))
-        crumb = f'<nav class="crumbs wrap" aria-label="Brotkrumen"><ol><li><a href="{root}">Startseite</a></li>{links}<li aria-current="page">{e(short(path))}</li></ol></nav>\n'
+        crumb = f'<nav class="crumbs wrap" aria-label="{tr("Brotkrumen")}"><ol><li><a href="{root}">{tr("Startseite")}</a></li>{links}<li aria-current="page">{e(short(path))}</li></ol></nav>\n'
     n = SITE["notice"]
-    note = f'<div class="notice" data-from="{n["from"]}" data-until="{n["until"]}" hidden><p class="wrap">{e(n["text"])}' + (f' <a href="tel:{SITE["emergency_phone"].replace(" ", "")}">{SITE["emergency_phone"]}</a>' if SITE["emergency_phone"] else "") + "</p></div>\n" if n.get("text") else ""
+    note = f'<div class="notice" data-from="{n["from"]}" data-until="{n["until"]}" hidden><p class="wrap">{e(tr(n["text"]))}' + (f' <a href="tel:{SITE["emergency_phone"].replace(" ", "")}">{SITE["emergency_phone"]}</a>' if SITE["emergency_phone"] else "") + "</p></div>\n" if n.get("text") else ""
     if PREVIEW:
-        note = f'<div class="draft"><p class="wrap">Entwurf: unverbindliche Vorschau, nicht die offizielle Website. Offiziell: <a href="{SITE["base_url"]}/">wld-energy.de</a></p></div>\n' + note
+        note = f'<div class="draft"><p class="wrap">{tr("Entwurf: unverbindliche Vorschau, nicht die offizielle Website. Offiziell:")} <a href="{SITE["base_url"]}/">wld-energy.de</a></p></div>\n' + note
     home = root or "./"
+    f = lambda p, s: f'<li><a href="{root}{p}/">{e(tr(s))}</a></li>'
     return f'''<!DOCTYPE html>
-<html lang="de">
+<html lang="{LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url(path)}">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
+{alts}<meta property="og:type" content="website">
+<meta property="og:locale" content="{LOCALES[LANG]}">
 <meta property="og:site_name" content="WLD GmbH">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url(path)}">
 <meta property="og:image" content="{SITE["base_url"]}/assets/img/{og}">
 <meta name="theme-color" content="#262626">
-<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{root}assets/fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="icon" href="{aroot}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{aroot}assets/fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{aroot}assets/site.css">
 {jsonld(path)}</head>
 <body>
-<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<a class="skip" href="#inhalt">{tr("Zum Inhalt springen")}</a>
 {note}<header class="top">
+<div class="strip"><div class="wrap"><a href="tel:{SITE["phone_link"]}">{icon("phone")} {SITE["phone"]}</a>{switcher(path, aroot)}</div></div>
 <div class="wrap bar">
-<a class="logo" href="{home}"><img src="{root}assets/img/logo.png" alt="WLD GmbH, Startseite" width="480" height="209"></a>
-<button type="button" class="burger" aria-expanded="false" aria-controls="nav">{icon("bars")}<span>Menü</span></button>
-<nav id="nav" aria-label="Hauptmenü"><ul>{nav(path, root)}<li class="contact"><a class="btn" href="{root}kontakt/">Kontakt</a></li></ul></nav>
+<a class="logo" href="{home}"><img src="{aroot}assets/img/logo.png" alt="{tr("Startseite von WLD GmbH") if LANG != "de" else "WLD GmbH, Startseite"}" width="480" height="209"></a>
+<nav id="nav" aria-label="{tr("Hauptmenü")}"><ul>{nav(path, root)}<li class="contact"><a class="btn" href="{root}kontakt/">{tr("Kontakt")}</a></li></ul></nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="nav">{icon("bars")}<span>{tr("Menü")}</span></button>
 </div>
 </header>
 <main id="inhalt">
-{hero(root) if path == "index" else banner(path, root)}{crumb}{t}{cta(path, root)}</main>
+{hero(root, aroot) if path == "index" else banner(path, aroot)}{crumb}{t}{cta(path, root)}</main>
 <footer>
 <div class="wrap cols">
-<div class="w5"><h2>Kontakt</h2>{contactbox(root)}</div>
-<div class="w4"><h2>Anfragen</h2><ul><li><a href="{root}leistungen/planungshilfen/heizungsanfrage-assistent/">Heizung und Wärmepumpe</a></li><li><a href="{root}leistungen/planungshilfen/badanfrage-assistent/">Bad</a></li><li><a href="{root}leistungen/service/angebotsanfrage/">Angebot</a></li><li><a href="{root}leistungen/service/reparaturauftrag/">Reparatur</a></li><li><a href="{root}leistungen/">Alle Leistungen</a></li></ul></div>
-<div class="w3"><h2>WLD GmbH</h2><ul><li><a href="{SITE["instagram"]}" target="_blank" rel="noopener">Instagram</a></li><li><a href="{root}impressum/">Impressum</a></li><li><a href="{root}datenschutz/">Datenschutz</a></li><li><a href="{root}barrierefreiheitserklaerung/">Barrierefreiheit</a></li></ul></div>
+<div class="w5"><h2>{tr("Kontakt")}</h2>{contactbox(root)}</div>
+<div class="w4"><h2>{tr("Anfragen")}</h2><ul>{f("leistungen/planungshilfen/heizungsanfrage-assistent", "Heizung und Wärmepumpe")}{f("leistungen/planungshilfen/badanfrage-assistent", "Bad")}{f("leistungen/service/angebotsanfrage", "Angebot")}{f("leistungen/service/reparaturauftrag", "Reparatur")}{f("leistungen", "Alle Leistungen")}</ul></div>
+<div class="w3"><h2>WLD GmbH</h2><ul><li><a href="{SITE["instagram"]}" target="_blank" rel="noopener">Instagram</a></li>{f("impressum", "Impressum")}{f("datenschutz", "Datenschutz")}{f("barrierefreiheitserklaerung", "Barrierefreiheit")}</ul></div>
 </div>
 </footer>
-<nav class="quick" aria-label="Schnellkontakt"><a href="tel:{SITE["phone_link"]}">{icon("phone")} Anrufen</a><a href="{root}kontakt/">{icon("envelope")} Anfragen</a></nav>
-<script src="{root}assets/site.js" defer></script>
+<nav class="quick" aria-label="{tr("Schnellkontakt")}"><a href="tel:{SITE["phone_link"]}">{icon("phone")} {tr("Anrufen")}</a><a href="{root}kontakt/">{icon("envelope")} {tr("Anfragen")}</a></nav>
+<script src="{aroot}assets/site.js" defer></script>
 </body>
 </html>
 '''
 
 
 def main():
+    global LANG
     if PREVIEW:
         shutil.rmtree(OUT, ignore_errors=True)
         shutil.copytree(ROOT / "docs" / "assets", OUT / "assets")
     for p in OUT.iterdir():                       # keep assets, rebuild everything else
         if p.name not in ("assets", "CNAME", ".nojekyll"):
             shutil.rmtree(p) if p.is_dir() else p.unlink()
-    for path in PAGES:
-        d = OUT if path == "index" else OUT / path
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(render(path), "utf-8")
+    count = 0
+    for LANG in LANGS:
+        for path in PAGES:
+            if has(path, LANG):
+                d = OUT / loc(path, LANG)
+                d.mkdir(parents=True, exist_ok=True)
+                (d / "index.html").write_text(render(path), "utf-8")
+                count += 1
+    LANG = "de"
+    if MISSING:
+        sys.exit("Übersetzung fehlt:\n" + "\n".join(f"{l}: {k}" for l, k in sorted(MISSING)))
     for old, new in SITE["redirects"].items():
         d = OUT / old
         d.mkdir(parents=True, exist_ok=True)
@@ -342,13 +440,13 @@ def main():
     del PAGES["404"]
     if PREVIEW:
         (OUT / ".htaccess").write_text(f"ErrorDocument 404 {BASE}404.html\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n", "utf-8")
-        print(f"Vorschau: {len(PAGES)} Seiten -> {OUT}")
+        print(f"Vorschau: {count} Seiten in {len(LANGS)} Sprachen -> {OUT}")
         return
-    urls = "".join(f"<url><loc>{url(p)}</loc></url>\n" for p in PAGES)
+    urls = "".join(f"<url><loc>{url(p, l)}</loc></url>\n" for l in LANGS for p in PAGES if has(p, l))
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', "utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE["base_url"]}/sitemap.xml\n', "utf-8")
     (OUT / ".nojekyll").touch()
-    print(f"{len(PAGES)} Seiten, {len(SITE['redirects'])} Weiterleitungen -> {OUT}")
+    print(f"{count} Seiten in {len(LANGS)} Sprachen, {len(SITE['redirects'])} Weiterleitungen -> {OUT}")
 
 
 if __name__ == "__main__":

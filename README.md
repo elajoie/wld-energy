@@ -8,6 +8,8 @@ Static website for WLD GmbH, Kempten. Plain HTML, CSS and a small script: no CMS
 |---|---|
 | Page text | `content/<path>.html` |
 | Title, description, header image | `pages.json` |
+| English and French texts | `i18n/en.json`, `i18n/fr.json` (German text on the left, translation on the right) |
+| English and French legal pages | `i18n/en/`, `i18n/fr/` |
 | Phone, opening hours, menu, holiday notice, redirects | `site.json` |
 | Layout, forms | `build.py` |
 | Styles, script, images | `docs/assets/` |
@@ -20,6 +22,11 @@ python3 -m http.server -d docs 8000   # preview at http://localhost:8000
 
 `python3 build.py --preview wld` writes a marked, noindex draft for a subfolder to `preview/wld/`.
 
+## Languages
+
+German is the source, English is under `/en/` and French under `/fr/`. If you change a German text, change it in both `i18n` files too: the build stops and lists every text without a translation.
+The manufacturer articles in `content/news/` and `content/industriepartner/` exist in German only.
+
 Never edit HTML in `docs/` directly, the next build overwrites it. Upload the contents of `docs/` to any web server.
 Set the server's 404 page to `/404.html`.
 
@@ -28,6 +35,7 @@ Set the server's 404 page to `/404.html`.
 - [ ] **Emergency number:** the holiday notice says WLD can be reached in urgent cases. Enter the number as `emergency_phone` in `site.json`.
 - [ ] **Forms:** they prepare an e-mail in the visitor's mail program. To send directly, enter a form service or own script as `form_endpoint` in `site.json` and update sections 5 and 14 of the privacy policy.
 - [ ] **Privacy policy:** sections on cookies, Adobe Analytics, PostHog and the configurators were removed or shortened because this version doesn't use them. Have it checked legally. Same for the imprint.
+- [ ] **Translations:** have a native speaker check the French, especially the subsidy page. The English and French legal notice and privacy pages are short versions that refer to the binding German ones.
 - [ ] **Subsidy page:** figures as of December 2026. Check them against kfw.de/458, especially from 1 February 2027.
 - [ ] **Jobs:** both postings expire on 31 December 2026 (`validThrough` in `pages.json`). The fitter's posting said "Berlin und Umgebung"; it now says "Kempten und im Allgäu". Please confirm.
 - [ ] **Image rights:** check that stock and manufacturer images may be used outside the previous agency platform and be stored in this repository.

@@ -7,9 +7,25 @@
  "street": "Im Oberwies 29",
  "zip": "87437",
  "city": "Kempten",
- "hours": [["Montag bis Donnerstag", "07:00 – 16:00 Uhr"], ["Freitag", "07:00 – 12:00 Uhr"]],
+ "hours": [
+  [
+   "Montag bis Donnerstag",
+   "07:00 – 16:00 Uhr"
+  ],
+  [
+   "Freitag",
+   "07:00 – 12:00 Uhr"
+  ]
+ ],
  "instagram": "https://www.instagram.com/wld_energy.de/",
- "area": ["Kempten (Allgäu)", "Memmingen", "Füssen", "Marktoberdorf", "Isny im Allgäu", "Immenstadt im Allgäu"],
+ "area": [
+  "Kempten (Allgäu)",
+  "Memmingen",
+  "Füssen",
+  "Marktoberdorf",
+  "Isny im Allgäu",
+  "Immenstadt im Allgäu"
+ ],
  "emergency_phone": "",
  "form_endpoint": "",
  "notice": {
@@ -18,12 +34,162 @@
   "text": "Winterpause: Vom 24.12.2026 bis 06.01.2027 bleibt unser Betrieb geschlossen. In dringenden Fällen sind wir erreichbar."
  },
  "nav": [
-  ["Wärmepumpe & PV", "leistungen/waermepumpe-pv", [["Wärmepumpe", "leistungen/erneuerbare-energien/waermepumpe"], ["Photovoltaik & Speicher", "leistungen/haustechnik/photovoltaik"], ["Beides kombinieren", "leistungen/erneuerbare-energien/heiz-pv"]]],
-  ["Heizung", "leistungen/heizung", [["Heizungsförderung", "leistungen/heizung/foerderung-heizung"], ["Modernisierung", "leistungen/heizung/heizungsmodernisierung"], ["Regenerativ heizen", "leistungen/heizung/regenerativ-heizen"], ["Öl- und Gasheizung", "leistungen/heizung/oel-und-gasheizung"], ["Heizen mit Gas", "leistungen/heizung/heizen-mit-gas"], ["Wärmeverteilung", "leistungen/heizung/waermeverteilung"], ["Wartung und Service", "leistungen/heizung/wartung-und-service"]]],
-  ["Bad", "leistungen/bad", [["Badmodernisierung", "leistungen/bad/badmodernisierung"], ["Barrierefreies Bad", "leistungen/bad/barrierefreies-bad"], ["Badinspiration", "leistungen/bad/badinspiration-und-musterbaeder"], ["Förderung Bad", "leistungen/bad/foerderung-bad"]]],
-  ["Haustechnik", "leistungen/haustechnik", [["Wasser & Trinkwasser", "leistungen/haustechnik/wasser-trinkwasser"], ["Lüftung & Klima", "leistungen/lueftung"], ["Gebäudemanagement", "leistungen/haustechnik/gebaeudemanagement"], ["Leckageortung & Service", "leistungen/haustechnik/service-haustechnik"], ["Reparaturen", "leistungen/reparaturen"], ["Für Gewerbekunden", "leistungen/gewerbekunden"]]],
-  ["Karriere", "karriere", [["Jobs", "ueber-uns/jobs"], ["Ausbildung", "ueber-uns/ausbildung"]]],
-  ["Über uns", "ueber-uns", [["Partner", "ueber-uns/partner"], ["Aktuelles", "news"]]]
+  [
+   "Heizung",
+   "leistungen/heizung",
+   [
+    [
+     "Heizungsförderung",
+     "leistungen/heizung/foerderung-heizung"
+    ],
+    [
+     "Modernisierung",
+     "leistungen/heizung/heizungsmodernisierung"
+    ],
+    [
+     "Regenerativ heizen",
+     "leistungen/heizung/regenerativ-heizen"
+    ],
+    [
+     "Öl- und Gasheizung",
+     "leistungen/heizung/oel-und-gasheizung"
+    ],
+    [
+     "Heizen mit Gas",
+     "leistungen/heizung/heizen-mit-gas"
+    ],
+    [
+     "Wärmeverteilung",
+     "leistungen/heizung/waermeverteilung"
+    ],
+    [
+     "Wartung und Service",
+     "leistungen/heizung/wartung-und-service"
+    ]
+   ]
+  ],
+  [
+   "Bad",
+   "leistungen/bad",
+   [
+    [
+     "Badmodernisierung",
+     "leistungen/bad/badmodernisierung"
+    ],
+    [
+     "Barrierefreies Bad",
+     "leistungen/bad/barrierefreies-bad"
+    ],
+    [
+     "Badinspiration",
+     "leistungen/bad/badinspiration-und-musterbaeder"
+    ],
+    [
+     "Förderung Bad",
+     "leistungen/bad/foerderung-bad"
+    ]
+   ]
+  ],
+  [
+   "Haustechnik",
+   "leistungen/haustechnik",
+   [
+    [
+     "Wasser & Trinkwasser",
+     "leistungen/haustechnik/wasser-trinkwasser"
+    ],
+    [
+     "Gebäudemanagement",
+     "leistungen/haustechnik/gebaeudemanagement"
+    ],
+    [
+     "Leckageortung & Service",
+     "leistungen/haustechnik/service-haustechnik"
+    ],
+    [
+     "Für Gewerbekunden",
+     "leistungen/gewerbekunden"
+    ]
+   ]
+  ],
+  [
+   "Lüftung",
+   "leistungen/lueftung",
+   [
+    [
+     "Dezentrale Wohnraumlüftung",
+     "leistungen/lueftung/dezentrale-wohnraumlueftung"
+    ],
+    [
+     "Zentrale Wohnraumlüftung",
+     "leistungen/lueftung/zentrale-wohnraumlueftung"
+    ],
+    [
+     "Raumklimatisierung",
+     "leistungen/lueftung/raumklimatisierung"
+    ]
+   ]
+  ],
+  [
+   "Reparaturen",
+   "leistungen/reparaturen",
+   [
+    [
+     "Versicherungsschäden",
+     "leistungen/reparaturen/versicherungsschaeden"
+    ],
+    [
+     "Reparatur anfragen",
+     "leistungen/service/reparaturauftrag"
+    ]
+   ]
+  ],
+  [
+   "Wärmepumpe & PV",
+   "leistungen/waermepumpe-pv",
+   [
+    [
+     "Wärmepumpe",
+     "leistungen/erneuerbare-energien/waermepumpe"
+    ],
+    [
+     "Photovoltaik & Speicher",
+     "leistungen/haustechnik/photovoltaik"
+    ],
+    [
+     "Beides kombinieren",
+     "leistungen/erneuerbare-energien/heiz-pv"
+    ]
+   ]
+  ],
+  [
+   "Karriere",
+   "karriere",
+   [
+    [
+     "Jobs",
+     "ueber-uns/jobs"
+    ],
+    [
+     "Ausbildung",
+     "ueber-uns/ausbildung"
+    ]
+   ]
+  ],
+  [
+   "Über uns",
+   "ueber-uns",
+   [
+    [
+     "Partner",
+     "ueber-uns/partner"
+    ],
+    [
+     "Aktuelles",
+     "news"
+    ]
+   ]
+  ]
  ],
  "redirects": {
   "Badanfrage": "leistungen/planungshilfen/badanfrage-assistent",
